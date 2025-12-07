@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../controllers/auth_provider.dart';
@@ -15,7 +17,7 @@ class NewHomeScreen extends StatefulWidget {
 }
 
 class _NewHomeScreenState extends State<NewHomeScreen> {
-  Map<String, Map<String, dynamic>> _userCache = {};
+  final Map<String, Map<String, dynamic>> _userCache = {};
 
   @override
   void initState() {
@@ -25,7 +27,7 @@ class _NewHomeScreenState extends State<NewHomeScreen> {
       final realtimeDbProvider = Provider.of<RealtimeDbProvider>(context, listen: false);
       
       if (authProvider.user != null) {
-        print('[HomeScreen] Initializing conversations listener');
+        log('Initializing conversations listener');
         realtimeDbProvider.listenToConversations(authProvider.user!.uid);
       }
     });

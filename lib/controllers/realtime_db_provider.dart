@@ -23,7 +23,6 @@ class RealtimeDbProvider extends ChangeNotifier {
       
       if (event.snapshot.exists) {
         final data = event.snapshot.value as Map<dynamic, dynamic>;
-        log('Processing ${data.length} total conversations');
         
         _conversations = data.entries
             .map((entry) {
